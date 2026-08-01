@@ -1,5 +1,7 @@
 #include "console.hpp"
 #include "input_buffer.hpp"
+#include "command.hpp"
+#include "world_state.hpp"
 #include <iostream>
 #include <string>
 
@@ -41,14 +43,10 @@ AppState processSystemCommand(const std::string& command)
 
 }
 
-void processWorldCommand(const std::string& command)
-{
-    std::cout << "[World command queued: " << command << "]\n";
-}
-
 void runConsole()
 {
     InputBuffer buffer;
+    WorldState world;
 
     while(true)
     {
@@ -76,8 +74,21 @@ void runConsole()
                 break;
             }
         }
-        else{
-            processWorldCommand(command);
+        else
+        {
+            Command parsedCommand;
+            std::string errorMessage;
+
+            ParseResult result = parseCommand(command, parsedCommand, errorMessage);
+
+            if (result == ParseResult::SUCCESS)
+            {
+                executeCommand(parsedCommand, world);
+            }
+            else
+            {
+                std::cout << "Error: " << errorMessage << '\n';
+            }
         }
     }
 }

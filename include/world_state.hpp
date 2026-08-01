@@ -12,6 +12,7 @@ class WorldState
     public:
         void addPlayer(const Player& player);
         const std::vector<Player>& getPlayers() const;
+        bool playerExists(unsigned int id) const;
 };
 
 #endif
