@@ -53,13 +53,27 @@ void runConsole()
     {
         std::cout << "ironhold> ";
         std::string input;
-        std::getline(std::cin,input);
+
+        if(!std::getline(std::cin, input))
+        {
+            std::cout << '\n';
+            break;
+        }
         buffer.setInput(input);
         std::string command=buffer.getInput();
-
-        if(!command.empty() && command[0]=='.')
+        if (command.empty())
         {
-            processSystemCommand(command);
+            continue;
+        }
+
+        if(command[0]=='.')
+        {
+            AppState state=processSystemCommand(command);
+
+            if(state==AppState::EXIT)
+            {
+                break;
+            }
         }
         else{
             processWorldCommand(command);
