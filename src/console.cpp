@@ -31,6 +31,7 @@ AppState processSystemCommand(const std::string& command)
 
     if(command==".quit")
     {
+        std::cout << "EXIT detected\n";
         return AppState::EXIT;
     }
 
